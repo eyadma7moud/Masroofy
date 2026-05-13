@@ -1,0 +1,1208 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masroofy — Personal Budget Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+  </head>
+  <body>
+    <!-- ═══════════════════════════════════════════
+     SCREEN 1: LANDING PAGE
+════════════════════════════════════════════ -->
+    <div id="screen-landing" class="screen active">
+      <header class="lp-nav">
+        <div class="lp-nav-inner">
+          <div class="logo">
+            <div class="logo-mark">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect width="28" height="28" rx="8" fill="url(#lgrad)" />
+                <path
+                  d="M8 14h12M14 8v12"
+                  stroke="#fff"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <defs>
+                  <linearGradient id="lgrad" x1="0" y1="0" x2="28" y2="28">
+                    <stop stop-color="#16A34A" />
+                    <stop offset="1" stop-color="#4ADE80" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="logo-name">Masroofy</span>
+          </div>
+          <nav class="lp-links">
+            <a href="#features" class="lp-link">Features</a>
+            <a href="#how" class="lp-link">How it works</a>
+          </nav>
+          <div class="lp-cta-group">
+            <button class="btn-outline" onclick="showAuth('login')">
+              Log in
+            </button>
+            <button class="btn-solid" onclick="showAuth('register')">
+              Get Started
+            </button>
+          </div>
+          <button
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+          <a href="#features" class="mobile-link">Features</a>
+          <a href="#how" class="mobile-link">How it works</a>
+          <button class="btn-outline full" onclick="showAuth('login')">
+            Log in
+          </button>
+          <button class="btn-solid full" onclick="showAuth('register')">
+            Get Started Free
+          </button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>Smart budgeting for everyday life
+          </div>
+          <h1 class="hero-title">
+            Track every <span class="italic-serif">pound</span><br />—
+            effortlessly.
+          </h1>
+          <p class="hero-sub">
+            Masroofy gives you a clear, real-time picture of your spending so
+            you can live confidently within your means. No spreadsheets. No
+            stress.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-hero-primary" onclick="showAuth('register')">
+              Start for free
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+            <button class="btn-hero-ghost" onclick="showAuth('login')">
+              I already have an account
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="h-stat">
+              <strong>EGP</strong><span>Multi-currency ready</span>
+            </div>
+            <div class="h-divider"></div>
+            <div class="h-stat">
+              <strong>8</strong><span>Expense categories</span>
+            </div>
+            <div class="h-divider"></div>
+            <div class="h-stat">
+              <strong>100%</strong><span>Private & local</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="dashboard-preview">
+            <div class="preview-header">
+              <div class="preview-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="preview-title-text">Overview — May 2025</span>
+            </div>
+            <div class="preview-cards">
+              <div class="pc pc-green">
+                <div class="pc-label">Daily Limit</div>
+                <div class="pc-value">EGP 320</div>
+                <div class="pc-sub">Simple Division</div>
+              </div>
+              <div class="pc pc-blue">
+                <div class="pc-label">Remaining</div>
+                <div class="pc-value">EGP 4,200</div>
+                <div class="pc-sub">18 days left</div>
+              </div>
+            </div>
+            <div class="preview-bar-wrap">
+              <div class="preview-bar-label">
+                <span>Budget used</span><span class="pct">42%</span>
+              </div>
+              <div class="preview-bar-track">
+                <div class="preview-bar-fill" style="width: 42%"></div>
+              </div>
+            </div>
+            <div class="preview-expenses">
+              <div class="pe-row">
+                <span class="pe-icon">🍔</span><span class="pe-name">Lunch</span
+                ><span class="pe-amt">-EGP 85</span>
+              </div>
+              <div class="pe-row">
+                <span class="pe-icon">🚌</span><span class="pe-name">Metro</span
+                ><span class="pe-amt">-EGP 10</span>
+              </div>
+              <div class="pe-row">
+                <span class="pe-icon">🛍️</span
+                ><span class="pe-name">Shopping</span
+                ><span class="pe-amt">-EGP 340</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-blob hero-blob-1"></div>
+          <div class="hero-blob hero-blob-2"></div>
+        </div>
+      </section>
+
+      <section id="features" class="features-section">
+        <div class="section-inner">
+          <div class="section-tag">What you get</div>
+          <h2 class="section-title">
+            Everything you need,<br /><span class="italic-serif"
+              >nothing you don't.</span
+            >
+          </h2>
+          <div class="features-grid">
+            <div class="feat-card">
+              <div class="feat-icon feat-icon-green">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                  />
+                </svg>
+              </div>
+              <h3>Smart Daily Limits</h3>
+              <p>
+                Automatically calculates how much you can safely spend each day
+                based on remaining balance and days left.
+              </p>
+            </div>
+            <div class="feat-card">
+              <div class="feat-icon feat-icon-blue">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+              </div>
+              <h3>Visual Insights</h3>
+              <p>
+                See your spending patterns clearly with category breakdowns,
+                daily charts, and budget period timelines.
+              </p>
+            </div>
+            <div class="feat-card">
+              <div class="feat-icon feat-icon-amber">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <h3>Budget Periods</h3>
+              <p>
+                Set custom start and end dates for your allowance cycle —
+                weekly, monthly, or anything in between.
+              </p>
+            </div>
+            <div class="feat-card">
+              <div class="feat-icon feat-icon-rose">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <h3>Smart Alerts</h3>
+              <p>
+                Get notified before you overspend. Receive a warning when you've
+                hit 80% of your total budget.
+              </p>
+            </div>
+            <div class="feat-card">
+              <div class="feat-icon feat-icon-purple">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <h3>Expense History</h3>
+              <p>
+                Filter all your expenses by category and date. Full transaction
+                log, always at your fingertips.
+              </p>
+            </div>
+            <div class="feat-card">
+              <div class="feat-icon feat-icon-teal">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3>Secure & Private</h3>
+              <p>
+                Your data stays on your device. PIN-protected accounts. No
+                cloud, no tracking, no ads.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="how-section">
+        <div class="section-inner">
+          <div class="section-tag">Get started in minutes</div>
+          <h2 class="section-title">
+            Three steps to<br /><span class="italic-serif"
+              >financial clarity.</span
+            >
+          </h2>
+          <div class="steps-row">
+            <div class="step">
+              <div class="step-num">01</div>
+              <h3>Create your account</h3>
+              <p>
+                Register with a username and a 4-digit PIN. No email, no
+                password hassle.
+              </p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+              <div class="step-num">02</div>
+              <h3>Set your budget</h3>
+              <p>
+                Enter your allowance amount and define the period — start to end
+                date.
+              </p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+              <div class="step-num">03</div>
+              <h3>Track & thrive</h3>
+              <p>
+                Log expenses on the go. Masroofy handles the math and shows you
+                the big picture.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="cta-inner">
+          <h2>
+            Ready to take control<br />of your
+            <span class="italic-serif">spending?</span>
+          </h2>
+          <p>
+            Join Masroofy today — it's free, private, and takes 30 seconds to
+            set up.
+          </p>
+          <button class="btn-hero-primary large" onclick="showAuth('register')">
+            Create your account
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <footer class="lp-footer">
+        <div class="footer-inner">
+          <div class="logo">
+            <div class="logo-mark small">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+                <rect width="28" height="28" rx="8" fill="url(#lgrad2)" />
+                <path
+                  d="M8 14h12M14 8v12"
+                  stroke="#fff"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <defs>
+                  <linearGradient id="lgrad2" x1="0" y1="0" x2="28" y2="28">
+                    <stop stop-color="#16A34A" />
+                    <stop offset="1" stop-color="#4ADE80" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="logo-name">Masroofy</span>
+          </div>
+          <p class="footer-copy">© 2025 Masroofy. Built for personal use.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     SCREEN 2: AUTH
+════════════════════════════════════════════ -->
+    <div id="screen-auth" class="screen">
+      <div class="auth-layout">
+        <div class="auth-left">
+          <button class="back-home-btn" onclick="showScreen('screen-landing')">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Back to home
+          </button>
+          <div class="auth-left-content">
+            <div class="logo">
+              <div class="logo-mark">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <rect width="28" height="28" rx="8" fill="url(#lgrad3)" />
+                  <path
+                    d="M8 14h12M14 8v12"
+                    stroke="#fff"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
+                  <defs>
+                    <linearGradient id="lgrad3" x1="0" y1="0" x2="28" y2="28">
+                      <stop stop-color="#16A34A" />
+                      <stop offset="1" stop-color="#4ADE80" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <span class="logo-name">Masroofy</span>
+            </div>
+            <h2 class="auth-left-title">
+              Your money,<br /><span class="italic-serif">your rules.</span>
+            </h2>
+            <p class="auth-left-sub">
+              Track spending, set limits, and reach your savings goals — all in
+              one place.
+            </p>
+            <div class="auth-bullets">
+              <div class="ab">
+                <span class="ab-dot"></span>PIN-secured personal accounts
+              </div>
+              <div class="ab">
+                <span class="ab-dot"></span>Smart daily limit calculation
+              </div>
+              <div class="ab">
+                <span class="ab-dot"></span>Visual spending insights
+              </div>
+              <div class="ab">
+                <span class="ab-dot"></span>100% private — data stays on device
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-right">
+          <div class="auth-form-container">
+            <div class="auth-tabs">
+              <button
+                class="auth-tab active"
+                id="tab-login"
+                onclick="switchAuthTab('login')"
+              >
+                Sign in
+              </button>
+              <button
+                class="auth-tab"
+                id="tab-register"
+                onclick="switchAuthTab('register')"
+              >
+                Create account
+              </button>
+              <div class="tab-slider" id="tab-slider"></div>
+            </div>
+
+            <!-- LOGIN -->
+            <div class="auth-panel active" id="panel-login">
+              <h3 class="form-heading">Welcome back</h3>
+              <p class="form-sub">Enter your credentials to continue.</p>
+              <div class="form-group">
+                <label class="form-label">Username</label>
+                <input
+                  type="text"
+                  id="login-username"
+                  class="form-input"
+                  placeholder="your_username"
+                  autocomplete="username"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">4-Digit PIN</label>
+                <div class="pin-row" id="login-pin-row">
+                  <input
+                    type="password"
+                    maxlength="1"
+                    class="pin-box"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                  />
+                  <input
+                    type="password"
+                    maxlength="1"
+                    class="pin-box"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                  />
+                  <input
+                    type="password"
+                    maxlength="1"
+                    class="pin-box"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                  />
+                  <input
+                    type="password"
+                    maxlength="1"
+                    class="pin-box"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                  />
+                </div>
+              </div>
+              <div class="form-error hidden" id="login-error"></div>
+              <button class="btn-form-primary" id="login-btn">
+                Sign in
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- REGISTER -->
+            <div class="auth-panel" id="panel-register">
+              <h3 class="form-heading">Get started</h3>
+              <p class="form-sub">Create your budget profile in seconds.</p>
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  id="reg-name"
+                  class="form-input"
+                  placeholder="e.g. Ala El-Hady"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Username</label>
+                <input
+                  type="text"
+                  id="reg-username"
+                  class="form-input"
+                  placeholder="choose_a_username"
+                  autocomplete="username"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Choose a 4-Digit PIN</label>
+                <div class="pin-row" id="reg-pin-row">
+                  <input
+                    type="password"
+                    maxlength="1"
+                    class="pin-box"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                  />
+                  <input
+                    type="password"
+                    maxlength="1"
+                    class="pin-box"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                  />
+                  <input
+                    type="password"
+                    maxlength="1"
+                    class="pin-box"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                  />
+                  <input
+                    type="password"
+                    maxlength="1"
+                    class="pin-box"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                  />
+                </div>
+              </div>
+              <div class="form-error hidden" id="register-error"></div>
+              <button class="btn-form-primary" id="register-btn">
+                Create account
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     SCREEN 3: SETUP
+════════════════════════════════════════════ -->
+    <div id="screen-setup" class="screen">
+      <div class="setup-page">
+        <div class="setup-card">
+          <div class="setup-logo">
+            <div class="logo-mark">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect width="28" height="28" rx="8" fill="url(#lgrad4)" />
+                <path
+                  d="M8 14h12M14 8v12"
+                  stroke="#fff"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <defs>
+                  <linearGradient id="lgrad4" x1="0" y1="0" x2="28" y2="28">
+                    <stop stop-color="#16A34A" />
+                    <stop offset="1" stop-color="#4ADE80" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <h2 class="setup-title">Set up your budget</h2>
+          <p class="setup-desc">
+            Configure your allowance period to start tracking.
+          </p>
+          <div class="form-group">
+            <label class="form-label">Total Allowance</label>
+            <div class="input-prefix-wrap">
+              <span class="input-prefix-label">EGP</span>
+              <input
+                type="number"
+                id="setup-budget"
+                class="form-input prefix"
+                placeholder="5000"
+                min="1"
+              />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Start Date</label>
+              <input type="date" id="setup-start" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">End Date</label>
+              <input type="date" id="setup-end" class="form-input" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Daily Limit Strategy</label>
+            <div class="strategy-grid">
+              <button class="strategy-card active" data-strategy="simple">
+                <div class="strategy-name">Simple Division</div>
+                <div class="strategy-desc">Remaining ÷ Days left</div>
+              </button>
+              <button class="strategy-card" data-strategy="weighted">
+                <div class="strategy-name">Weighted (80%)</div>
+                <div class="strategy-desc">Keeps 20% safety buffer</div>
+              </button>
+            </div>
+          </div>
+          <div class="form-error hidden" id="setup-error"></div>
+          <button class="btn-form-primary" id="setup-btn">
+            Start Tracking
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     SCREEN 4: DASHBOARD
+════════════════════════════════════════════ -->
+    <div id="screen-dashboard" class="screen">
+      <div class="mobile-topbar">
+        <div class="logo">
+          <div class="logo-mark small-logo-mark">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="8" fill="url(#lgrad5)" />
+              <path
+                d="M8 14h12M14 8v12"
+                stroke="#fff"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <defs>
+                <linearGradient id="lgrad5" x1="0" y1="0" x2="28" y2="28">
+                  <stop stop-color="#16A34A" />
+                  <stop offset="1" stop-color="#4ADE80" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="logo-name">Masroofy</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebar-toggle">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="dashboard-layout">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-header">
+            <div class="logo">
+              <div class="logo-mark">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <rect width="28" height="28" rx="8" fill="url(#lgrad6)" />
+                  <path
+                    d="M8 14h12M14 8v12"
+                    stroke="#fff"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
+                  <defs>
+                    <linearGradient id="lgrad6" x1="0" y1="0" x2="28" y2="28">
+                      <stop stop-color="#16A34A" />
+                      <stop offset="1" stop-color="#4ADE80" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <span class="logo-name">Masroofy</span>
+            </div>
+            <button class="sidebar-close" id="sidebar-close">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+          <div class="sidebar-user">
+            <div class="user-avatar" id="user-avatar">A</div>
+            <div class="user-info">
+              <div class="user-name" id="sidebar-username">User</div>
+              <div class="user-role">Budget tracker</div>
+            </div>
+          </div>
+          <div class="sidebar-section-label">Main Menu</div>
+          <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="overview">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+              </svg>
+              Dashboard
+            </a>
+            <a href="#" class="nav-item" data-view="add-expense">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="16" />
+                <line x1="8" y1="12" x2="16" y2="12" />
+              </svg>
+              New Expense
+            </a>
+            <a href="#" class="nav-item" data-view="history">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="8" y1="6" x2="21" y2="6" />
+                <line x1="8" y1="12" x2="21" y2="12" />
+                <line x1="8" y1="18" x2="21" y2="18" />
+                <line x1="3" y1="6" x2="3.01" y2="6" />
+                <line x1="3" y1="12" x2="3.01" y2="12" />
+                <line x1="3" y1="18" x2="3.01" y2="18" />
+              </svg>
+              History
+            </a>
+            <a href="#" class="nav-item" data-view="stats">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+              Stats
+            </a>
+          </nav>
+          <div class="sidebar-bottom">
+            <button class="nav-item logout-item" id="logout-btn">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              Logout
+            </button>
+          </div>
+        </aside>
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <main class="dash-main">
+          <div id="notif-banner" class="notif-banner hidden">
+            <span>⚠️</span>
+            <span id="notif-message"
+              >You've used 80% of your total budget!</span
+            >
+            <button id="notif-close">✕</button>
+          </div>
+
+          <!-- OVERVIEW -->
+          <div id="view-overview" class="dash-view active">
+            <div class="dash-topbar">
+              <div>
+                <h2 class="dash-title">Dashboard</h2>
+                <p class="dash-date" id="today-date"></p>
+              </div>
+              <button class="btn-ghost-sm" id="reset-budget-btn">
+                Reset Budget
+              </button>
+            </div>
+            <div
+              id="spending-status-banner"
+              class="spending-status-banner hidden"
+            >
+              <div class="ssb-left">
+                <span class="ssb-emoji" id="ssb-emoji">🟢</span>
+                <div class="ssb-text">
+                  <div class="ssb-title" id="ssb-title">
+                    You're on track today!
+                  </div>
+                  <div class="ssb-sub" id="ssb-sub">Keep it up.</div>
+                </div>
+              </div>
+              <div class="ssb-right">
+                <div class="ssb-diff" id="ssb-diff"></div>
+                <div class="ssb-diff-label" id="ssb-diff-label">
+                  vs daily limit
+                </div>
+              </div>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card green">
+                <div class="stat-icon">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-label">Safe Daily Limit</div>
+                <div class="stat-value" id="stat-daily-limit">EGP 0</div>
+                <div class="stat-badge" id="stat-strategy-label">
+                  Simple Division
+                </div>
+              </div>
+              <div class="stat-card blue">
+                <div class="stat-icon">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                  </svg>
+                </div>
+                <div class="stat-label">Remaining Balance</div>
+                <div class="stat-value" id="stat-remaining">EGP 0</div>
+                <div class="stat-badge" id="stat-days-left">0 days left</div>
+              </div>
+              <div class="stat-card amber">
+                <div class="stat-icon">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="12" y1="1" x2="12" y2="23" />
+                    <path
+                      d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-label">Total Spent</div>
+                <div class="stat-value" id="stat-spent">EGP 0</div>
+                <div class="stat-badge" id="stat-total-budget">of EGP 0</div>
+              </div>
+              <div class="stat-card rose">
+                <div class="stat-icon">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div class="stat-label">Today's Spending</div>
+                <div class="stat-value" id="stat-today-spent">EGP 0</div>
+                <div class="stat-badge" id="stat-rollover">Rollover: EGP 0</div>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="card-header">
+                <h3 class="card-title">Budget Progress</h3>
+                <span class="badge-pct" id="budget-pct-badge">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="budget-progress-bar"></div>
+              </div>
+              <div class="progress-labels">
+                <span id="progress-label-left">EGP 0 spent</span>
+                <span id="progress-label-right">EGP 0 total</span>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="card-header">
+                <h3 class="card-title">Recent Expenses</h3>
+                <button class="card-link" onclick="switchView('history')">
+                  View all →
+                </button>
+              </div>
+              <div id="recent-expenses-list" class="expense-list">
+                <div class="empty-state">
+                  <div class="empty-icon">💸</div>
+                  <p>No expenses logged yet.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NEW EXPENSE -->
+          <div id="view-add-expense" class="dash-view">
+            <div class="dash-topbar">
+              <div>
+                <h2 class="dash-title">New Expense</h2>
+                <p class="dash-date">Log a transaction</p>
+              </div>
+            </div>
+            <div class="dash-card max-560">
+              <div class="form-group">
+                <label class="form-label">Amount (EGP)</label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix-label">EGP</span>
+                  <input
+                    type="number"
+                    id="exp-amount"
+                    class="form-input prefix"
+                    placeholder="150"
+                    min="0.01"
+                    step="0.01"
+                  />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label">Category</label>
+                  <select id="exp-category" class="form-input">
+                    <option value="Food">🍔 Food</option>
+                    <option value="Transport">🚌 Transport</option>
+                    <option value="Shopping">🛍️ Shopping</option>
+                    <option value="Entertainment">🎬 Entertainment</option>
+                    <option value="Health">💊 Health</option>
+                    <option value="Bills">💡 Bills</option>
+                    <option value="Education">📚 Education</option>
+                    <option value="Other">📦 Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Date</label>
+                  <input type="date" id="exp-date" class="form-input" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label"
+                  >Note <span class="optional">(optional)</span></label
+                >
+                <input
+                  type="text"
+                  id="exp-note"
+                  class="form-input"
+                  placeholder="e.g. Lunch at work..."
+                />
+              </div>
+              <div class="form-error hidden" id="expense-error"></div>
+              <button class="btn-form-primary" id="add-expense-btn">
+                Log Expense
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- HISTORY -->
+          <div id="view-history" class="dash-view">
+            <div class="dash-topbar">
+              <div>
+                <h2 class="dash-title">History</h2>
+                <p class="dash-date" id="expense-count-label">0 transactions</p>
+              </div>
+              <select id="filter-category" class="form-input small-select">
+                <option value="all">All Categories</option>
+                <option value="Food">🍔 Food</option>
+                <option value="Transport">🚌 Transport</option>
+                <option value="Shopping">🛍️ Shopping</option>
+                <option value="Entertainment">🎬 Entertainment</option>
+                <option value="Health">💊 Health</option>
+                <option value="Bills">💡 Bills</option>
+                <option value="Education">📚 Education</option>
+                <option value="Other">📦 Other</option>
+              </select>
+            </div>
+            <div id="all-expenses-list" class="expense-list full-list"></div>
+          </div>
+
+          <!-- STATS -->
+          <div id="view-stats" class="dash-view">
+            <div class="dash-topbar">
+              <div>
+                <h2 class="dash-title">Stats</h2>
+                <p class="dash-date">Spending breakdown & insights</p>
+              </div>
+            </div>
+            <div class="stats-insights-grid">
+              <div class="dash-card">
+                <h3 class="card-title">By Category</h3>
+                <div id="category-breakdown" class="category-breakdown"></div>
+              </div>
+              <div class="dash-card">
+                <h3 class="card-title">Daily Spending (Last 7 Days)</h3>
+                <div id="daily-chart" class="daily-chart"></div>
+              </div>
+            </div>
+            <div class="dash-card">
+              <h3 class="card-title">Budget Period Timeline</h3>
+              <div class="timeline-wrap">
+                <div class="timeline-track">
+                  <div class="timeline-fill" id="timeline-bar"></div>
+                  <div
+                    class="timeline-marker"
+                    id="timeline-today-marker"
+                    title="Today"
+                  ></div>
+                </div>
+                <div class="timeline-labels">
+                  <span id="timeline-start-label">—</span>
+                  <span id="timeline-today-label">Today</span>
+                  <span id="timeline-end-label">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"><span id="toast-message"></span></div>
+
+    <script src="{% static 'script.js' %}"></script>
+  </body>
+</html>
